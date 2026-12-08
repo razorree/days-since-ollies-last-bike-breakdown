@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111512">
+  <title>Days Since Ollie’s Last Bike Breakdown</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      color: #f3f5ef;
+      background: #111512;
+      --accent: #d3fa82;
+      --muted: #adb8ad;
+      --line: #3a463a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(2.5rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem);
+      background:
+        radial-gradient(ellipse at 50% 20%, #263427b3, transparent 70%),
+        repeating-linear-gradient(90deg, #c0dec00c 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(0deg, #c0dec00c 0 1px, transparent 1px 48px);
+    }
+
+    main {
+      width: min(100%, 53rem);
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    h1 {
+      max-width: 17ch;
+      margin: 0 auto clamp(1.75rem, 6vw, 3rem);
+      font-size: clamp(2.25rem, 6.3vw, 4.65rem);
+      font-weight: 720;
+      line-height: 1.03;
+      letter-spacing: -0.065em;
+      text-wrap: balance;
+    }
+
+    .timer {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, #212b22, #171d18 65%);
+      box-shadow: 0 1.5rem 4rem #0005;
+    }
+
+    .timer::before {
+      position: absolute;
+      inset: 0 20% auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      content: "";
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      margin: 0;
+      padding-block: 1.75rem;
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.25rem;
+      border-inline-end: 1px solid var(--line);
+    }
+
+    .unit:last-child {
+      border-inline-end: 0;
+    }
+
+    dt {
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.75rem);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .days dd {
+      color: var(--accent);
+      font-size: clamp(4rem, 11vw, 7.5rem);
+      font-weight: 750;
+      letter-spacing: -0.065em;
+    }
+
+    .since {
+      margin: 1.75rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      text-wrap: balance;
+    }
+
+    .since time {
+      color: #e2e8de;
+    }
+
+    @media (max-width: 37rem) {
+      dl {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding-block: 0 1.25rem;
+      }
+
+      .days {
+        grid-column: 1 / -1;
+        margin-block-end: 1rem;
+        padding-block: 1.5rem;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Days Since Ollie’s Last Bike Breakdown</h1>
+    <div class="timer" role="timer" aria-label="Time since the last breakdown">
+      <dl>
+        <div class="unit days">
+          <dt>Days</dt>
+          <dd id="days">–</dd>
+        </div>
+        <div class="unit">
+          <dt>Hours</dt>
+          <dd id="hours">–</dd>
+        </div>
+        <div class="unit">
+          <dt>Minutes</dt>
+          <dd id="minutes">–</dd>
+        </div>
+        <div class="unit">
+          <dt>Seconds</dt>
+          <dd id="seconds">–</dd>
+        </div>
+      </dl>
+    </div>
+    <p class="since">
+      Last breakdown <time id="breakdown" datetime="2026-12-06T16:00:00+01:00">6 December 2026 at 16:00 (Madrid)</time>
+    </p>
+    <noscript><p class="since">Enable JavaScript to see the live timer.</p></noscript>
+  </main>
+  <script>
+    const breakdown = Date.parse(document.getElementById("breakdown").dateTime);
+    const days = document.getElementById("days");
+    const hours = document.getElementById("hours");
+    const minutes = document.getElementById("minutes");
+    const seconds = document.getElementById("seconds");
+
+    function renderTimer() {
+      const elapsedSeconds = Math.max(0, Math.floor((Date.now() - breakdown) / 1000));
+
+      days.textContent = String(Math.floor(elapsedSeconds / 86400));
+      hours.textContent = String(Math.floor(elapsedSeconds / 3600) % 24).padStart(2, "0");
+      minutes.textContent = String(Math.floor(elapsedSeconds / 60) % 60).padStart(2, "0");
+      seconds.textContent = String(elapsedSeconds % 60).padStart(2, "0");
+    }
+
+    renderTimer();
+    window.setInterval(renderTimer, 1000);
+    document.addEventListener("visibilitychange", renderTimer);
+  </script>
+</body>
+</html>
