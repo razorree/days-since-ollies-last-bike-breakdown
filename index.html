@@ -161,13 +161,28 @@
         </div>
       </dl>
     </div>
-    <p class="since">
-      Last breakdown <time id="breakdown" datetime="2026-12-06T16:00:00+01:00">6 December 2026 at 16:00 (Madrid)</time>
+    <p class="since" id="breakdown-details" hidden>
+      Last breakdown <time id="breakdown"></time>
     </p>
     <noscript><p class="since">Enable JavaScript to see the live timer.</p></noscript>
   </main>
   <script>
-    const breakdown = Date.parse(document.getElementById("breakdown").dateTime);
+    // Update this ISO timestamp and include its UTC offset.
+    const BREAKDOWN_DATE = "2026-12-06T16:00:00+01:00";
+
+    const breakdown = Date.parse(BREAKDOWN_DATE);
+    const breakdownTime = document.getElementById("breakdown");
+    const madridDateTime = new Intl.DateTimeFormat("en-GB", {
+      dateStyle: "long",
+      timeStyle: "short",
+      hourCycle: "h23",
+      timeZone: "Europe/Madrid",
+    });
+
+    breakdownTime.dateTime = BREAKDOWN_DATE;
+    breakdownTime.textContent = `${madridDateTime.format(breakdown)} (Madrid)`;
+    document.getElementById("breakdown-details").hidden = false;
+
     const days = document.getElementById("days");
     const hours = document.getElementById("hours");
     const minutes = document.getElementById("minutes");
